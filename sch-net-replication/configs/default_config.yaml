@@ -1,0 +1,87 @@
+# Sch-Net Configuration
+# Based on Fu et al. (2021) paper specifications
+
+# Data settings
+data:
+  data_root: "../data"
+  sample_rate: 44100  # 44.1 kHz as per paper
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128  # Height of spectrogram
+  target_length: 256  # Width of spectrogram
+  
+# Data augmentation
+augmentation:
+  apply_random_crop: true
+  apply_rotation: false  # Set to false for spectrograms
+  apply_rescaling: true
+  apply_noise: true
+  apply_freq_mask: true
+  apply_time_mask: true
+  freq_mask_param: 20
+  time_mask_param: 30
+  augmentation_prob: 0.5
+
+# Model settings
+model:
+  name: "SchNet"  # Options: SchNet, SchNetBackbone
+  num_classes: 2
+  dropout: 0.5
+
+# Training settings (as per paper)
+training:
+  batch_size: 16
+  num_epochs: 50
+  learning_rate: 0.0003
+  lr_decay_epoch: 25
+  lr_decay_factor: 0.1
+  optimizer: "adam"
+  loss: "cross_entropy"
+  
+# Cross-validation settings (as per paper)
+cross_validation:
+  enabled: true
+  n_folds: 10
+  n_repeats: 30  # For robust statistics
+  
+# Hardware settings
+hardware:
+  device: "cuda"  # Options: cuda, cpu
+  num_workers: 4
+  pin_memory: true
+  
+# Paths
+paths:
+  save_dir: "../models"
+  results_dir: "../results"
+  logs_dir: "../logs"
+  
+# Evaluation settings
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - sensitivity
+    - specificity
+    - auc
+  save_predictions: true
+  save_visualizations: true
+  
+# Reproducibility
+random_seed: 42
+
+# Logging
+logging:
+  use_tensorboard: false
+  use_wandb: false
+  wandb_project: "sch-net-replication"
+  log_interval: 10  # Log every N batches
+  
+# Ablation study settings
+ablation:
+  test_backbone_only: true
+  test_with_skip_connections: true
+  test_with_cbam: true
+  test_full_model: true
